@@ -1,0 +1,7 @@
+.TableCellResizer__resizer {
+  position: absolute;
+}
+
+.TableCellResizer__ui {
+  z-index: 50;
+}

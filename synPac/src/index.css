@@ -1,0 +1,476 @@
+@import "tailwindcss";
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.205 0 0);
+}
+
+/* @media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+} */
+
+@theme {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+.dark {
+  /*
+   * Professional layered dark palette. Avoids pure #000.
+   *  background (page)   #0f0f10
+   *  card (surfaces)     #1a1a1c
+   *  popover/elevated    #1f1f22
+   *  muted / hover fills #26262a
+   *  border              #2c2c31
+   */
+  --background: hsl(240 4% 6%);
+  --foreground: hsl(0 0% 96%);
+  --card: hsl(240 4% 10%);
+  --card-foreground: hsl(0 0% 96%);
+  --popover: hsl(240 4% 12%);
+  --popover-foreground: hsl(0 0% 96%);
+  --primary: hsl(0 0% 92%);
+  --primary-foreground: hsl(240 4% 10%);
+  --secondary: hsl(240 4% 16%);
+  --secondary-foreground: hsl(0 0% 96%);
+  --muted: hsl(240 4% 15%);
+  --muted-foreground: hsl(0 0% 68%);
+  --accent: hsl(240 4% 16%);
+  --accent-foreground: hsl(0 0% 96%);
+  --destructive: hsl(0 70% 55%);
+  --border: hsl(240 4% 20%);
+  --input: hsl(240 4% 18%);
+  --ring: hsl(0 0% 70%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/*
+ * Global dark-mode overrides.
+ *
+ * Most of the application uses hardcoded Tailwind utility classes
+ * (bg-white, text-gray-900, border-slate-200, etc.) rather than the
+ * shadcn design tokens. Rather than editing every file, we remap the
+ * common neutral utilities when `.dark` is active on <html>. Colored
+ * utilities (blue/green/red/etc.) are deliberately left untouched so
+ * badges, status pills, and brand accents keep their meaning.
+ *
+ * Rules live outside @layer so they win the cascade over Tailwind's
+ * utility layer; the doubled selector also bumps specificity over the
+ * single-class Tailwind base.
+ */
+
+/*
+ * Layered neutral palette (no pure black):
+ *   page / bg-gray-50       240 4% 6%    (darkest)
+ *   card / bg-white         240 4% 10%   (surface)
+ *   subtle / bg-gray-100    240 4% 15%
+ *   raised / bg-gray-200    240 4% 20%
+ *   accent / bg-gray-300    240 4% 26%
+ *   emphasis / bg-black     240 4% 24%   (pills, active tabs, primary btns)
+ */
+.dark .bg-white { background-color: hsl(240 4% 10%) !important; }
+.dark .bg-gray-50,
+.dark .bg-slate-50,
+.dark .bg-neutral-50,
+.dark .bg-zinc-50,
+.dark .bg-stone-50 { background-color: hsl(240 4% 6%) !important; }
+/* Opacity variants (e.g. bg-gray-50/50) used for subtle card-header tints. */
+.dark [class*="bg-gray-50/"],
+.dark [class*="bg-slate-50/"],
+.dark [class*="bg-neutral-50/"],
+.dark [class*="bg-zinc-50/"],
+.dark [class*="bg-stone-50/"] { background-color: hsl(240 4% 13%) !important; }
+.dark [class*="bg-gray-100/"],
+.dark [class*="bg-slate-100/"],
+.dark [class*="bg-neutral-100/"],
+.dark [class*="bg-zinc-100/"] { background-color: hsl(240 4% 16%) !important; }
+.dark .bg-gray-100,
+.dark .bg-slate-100,
+.dark .bg-neutral-100,
+.dark .bg-zinc-100,
+.dark .bg-stone-100 { background-color: hsl(240 4% 15%) !important; }
+.dark .bg-gray-200,
+.dark .bg-slate-200,
+.dark .bg-neutral-200,
+.dark .bg-zinc-200,
+.dark .bg-stone-200 { background-color: hsl(240 4% 20%) !important; }
+.dark .bg-gray-300,
+.dark .bg-slate-300,
+.dark .bg-neutral-300,
+.dark .bg-zinc-300,
+.dark .bg-stone-300 { background-color: hsl(240 4% 26%) !important; }
+.dark .bg-gray-400,
+.dark .bg-slate-400,
+.dark .bg-neutral-400,
+.dark .bg-zinc-400 { background-color: hsl(240 4% 32%) !important; }
+.dark .bg-gray-500,
+.dark .bg-slate-500,
+.dark .bg-neutral-500,
+.dark .bg-zinc-500 { background-color: hsl(240 4% 38%) !important; }
+/*
+ * Dark-end neutrals (700-950) are typically used for "primary" fills
+ * (dark button, white text). In dark mode we invert them to elevated
+ * surfaces so those buttons stay visibly filled against the canvas.
+ */
+.dark .bg-gray-700,
+.dark .bg-slate-700,
+.dark .bg-neutral-700,
+.dark .bg-zinc-700 { background-color: hsl(240 4% 30%) !important; }
+.dark .bg-gray-800,
+.dark .bg-slate-800,
+.dark .bg-neutral-800,
+.dark .bg-zinc-800 { background-color: hsl(240 4% 26%) !important; }
+.dark .bg-gray-900,
+.dark .bg-slate-900,
+.dark .bg-neutral-900,
+.dark .bg-zinc-900 { background-color: hsl(240 4% 24%) !important; }
+.dark .bg-gray-950,
+.dark .bg-slate-950,
+.dark .bg-neutral-950,
+.dark .bg-zinc-950 { background-color: hsl(240 4% 22%) !important; }
+
+/* Pure black is a disaster on a dark canvas - promote it to a visible elevated surface. */
+.dark .bg-black { background-color: hsl(240 4% 24%) !important; }
+.dark .hover\:bg-black:hover { background-color: hsl(240 4% 30%) !important; }
+.dark .hover\:bg-gray-800:hover,
+.dark .hover\:bg-slate-800:hover,
+.dark .hover\:bg-neutral-800:hover,
+.dark .hover\:bg-zinc-800:hover { background-color: hsl(240 4% 28%) !important; }
+.dark .hover\:bg-gray-900:hover,
+.dark .hover\:bg-slate-900:hover,
+.dark .hover\:bg-neutral-900:hover { background-color: hsl(240 4% 22%) !important; }
+
+.dark .hover\:bg-white:hover { background-color: hsl(240 4% 14%) !important; }
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-neutral-50:hover,
+.dark .hover\:bg-zinc-50:hover { background-color: hsl(240 4% 12%) !important; }
+.dark .hover\:bg-gray-100:hover,
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-neutral-100:hover,
+.dark .hover\:bg-zinc-100:hover { background-color: hsl(240 4% 18%) !important; }
+.dark .hover\:bg-gray-200:hover,
+.dark .hover\:bg-slate-200:hover,
+.dark .hover\:bg-neutral-200:hover { background-color: hsl(240 4% 23%) !important; }
+
+.dark .text-gray-900,
+.dark .text-slate-900,
+.dark .text-neutral-900,
+.dark .text-zinc-900,
+.dark .text-stone-900 { color: hsl(0 0% 95%) !important; }
+.dark .text-gray-800,
+.dark .text-slate-800,
+.dark .text-neutral-800,
+.dark .text-zinc-800 { color: hsl(0 0% 90%) !important; }
+.dark .text-gray-700,
+.dark .text-slate-700,
+.dark .text-neutral-700,
+.dark .text-zinc-700 { color: hsl(0 0% 82%) !important; }
+.dark .text-gray-600,
+.dark .text-slate-600,
+.dark .text-neutral-600,
+.dark .text-zinc-600 { color: hsl(0 0% 72%) !important; }
+.dark .text-gray-500,
+.dark .text-slate-500,
+.dark .text-neutral-500,
+.dark .text-zinc-500 { color: hsl(0 0% 62%) !important; }
+.dark .text-gray-400,
+.dark .text-slate-400,
+.dark .text-neutral-400,
+.dark .text-zinc-400 { color: hsl(0 0% 54%) !important; }
+.dark .text-gray-300,
+.dark .text-slate-300,
+.dark .text-neutral-300 { color: hsl(0 0% 46%) !important; }
+.dark .text-black { color: hsl(0 0% 96%) !important; }
+
+.dark .hover\:text-gray-900:hover,
+.dark .hover\:text-slate-900:hover { color: hsl(0 0% 96%) !important; }
+.dark .hover\:text-gray-800:hover,
+.dark .hover\:text-slate-800:hover { color: hsl(0 0% 90%) !important; }
+.dark .hover\:text-gray-700:hover,
+.dark .hover\:text-slate-700:hover { color: hsl(0 0% 82%) !important; }
+.dark .hover\:text-gray-600:hover,
+.dark .hover\:text-slate-600:hover { color: hsl(0 0% 72%) !important; }
+
+.dark .border-gray-100,
+.dark .border-slate-100,
+.dark .border-neutral-100,
+.dark .border-zinc-100 { border-color: hsl(240 4% 16%) !important; }
+.dark .border-gray-200,
+.dark .border-slate-200,
+.dark .border-neutral-200,
+.dark .border-zinc-200,
+.dark .border-stone-200 { border-color: hsl(240 4% 20%) !important; }
+.dark .border-gray-300,
+.dark .border-slate-300,
+.dark .border-neutral-300,
+.dark .border-zinc-300 { border-color: hsl(240 4% 26%) !important; }
+.dark .border-gray-400,
+.dark .border-slate-400,
+.dark .border-neutral-400 { border-color: hsl(240 4% 32%) !important; }
+.dark .border-white { border-color: hsl(240 4% 28%) !important; }
+.dark .border-black { border-color: hsl(240 4% 30%) !important; }
+
+.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: hsl(240 4% 20%); }
+
+.dark .ring-gray-200,
+.dark .ring-slate-200 { --tw-ring-color: hsl(240 4% 22%); }
+
+/* Shadows look strange on near-black surfaces — tone them down. */
+.dark .shadow,
+.dark .shadow-sm,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl { --tw-shadow-color: rgb(0 0 0 / 0.6); }
+
+/*
+ * Gradient stops. Components use patterns like
+ *   bg-linear-to-r from-slate-50 to-white
+ * for subtle header tints. Without remapping the stops, those gradients
+ * render at full brightness over the dark canvas. Map neutral stops to
+ * elevated dark surfaces so the gradient becomes a soft dark sheen.
+ */
+.dark .from-white { --tw-gradient-from: hsl(240 4% 12%) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+.dark .from-gray-50,
+.dark .from-slate-50,
+.dark .from-neutral-50,
+.dark .from-zinc-50,
+.dark .from-stone-50 { --tw-gradient-from: hsl(240 4% 8%) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+.dark .from-gray-100,
+.dark .from-slate-100,
+.dark .from-neutral-100,
+.dark .from-zinc-100 { --tw-gradient-from: hsl(240 4% 13%) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+.dark .from-gray-200,
+.dark .from-slate-200,
+.dark .from-neutral-200,
+.dark .from-zinc-200 { --tw-gradient-from: hsl(240 4% 18%) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+.dark .from-gray-800,
+.dark .from-slate-800,
+.dark .from-neutral-800,
+.dark .from-zinc-800 { --tw-gradient-from: hsl(240 4% 22%) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+.dark .from-gray-900,
+.dark .from-slate-900,
+.dark .from-neutral-900,
+.dark .from-zinc-900,
+.dark .from-black { --tw-gradient-from: hsl(240 4% 18%) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent) !important; }
+
+.dark .to-white { --tw-gradient-to: hsl(240 4% 12%) !important; }
+.dark .to-gray-50,
+.dark .to-slate-50,
+.dark .to-neutral-50,
+.dark .to-zinc-50,
+.dark .to-stone-50 { --tw-gradient-to: hsl(240 4% 8%) !important; }
+.dark .to-gray-100,
+.dark .to-slate-100,
+.dark .to-neutral-100,
+.dark .to-zinc-100 { --tw-gradient-to: hsl(240 4% 13%) !important; }
+.dark .to-gray-200,
+.dark .to-slate-200,
+.dark .to-neutral-200,
+.dark .to-zinc-200 { --tw-gradient-to: hsl(240 4% 18%) !important; }
+.dark .to-gray-800,
+.dark .to-slate-800,
+.dark .to-neutral-800,
+.dark .to-zinc-800 { --tw-gradient-to: hsl(240 4% 22%) !important; }
+.dark .to-gray-900,
+.dark .to-slate-900,
+.dark .to-neutral-900,
+.dark .to-zinc-900,
+.dark .to-black { --tw-gradient-to: hsl(240 4% 18%) !important; }
+
+.dark .via-white { --tw-gradient-via: hsl(240 4% 12%) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to, transparent) !important; }
+.dark .via-gray-50,
+.dark .via-slate-50,
+.dark .via-neutral-50 { --tw-gradient-via: hsl(240 4% 8%) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to, transparent) !important; }
+.dark .via-gray-100,
+.dark .via-slate-100 { --tw-gradient-via: hsl(240 4% 13%) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to, transparent) !important; }
+
+/* Tinted "subtle" fills used for badges / callouts — keep hue, darken a lot. */
+.dark .bg-blue-50 { background-color: hsl(220 50% 16% / 0.55) !important; }
+.dark .bg-blue-100 { background-color: hsl(220 50% 22% / 0.6) !important; }
+.dark .bg-blue-200 { background-color: hsl(220 50% 28% / 0.65) !important; }
+.dark .bg-green-50,
+.dark .bg-emerald-50 { background-color: hsl(150 45% 14% / 0.55) !important; }
+.dark .bg-green-100,
+.dark .bg-emerald-100 { background-color: hsl(150 45% 20% / 0.6) !important; }
+.dark .bg-green-200,
+.dark .bg-emerald-200 { background-color: hsl(150 45% 26% / 0.65) !important; }
+.dark .bg-red-50 { background-color: hsl(0 55% 16% / 0.55) !important; }
+.dark .bg-red-100 { background-color: hsl(0 55% 22% / 0.6) !important; }
+.dark .bg-red-200 { background-color: hsl(0 55% 26% / 0.65) !important; }
+.dark .bg-red-300 { background-color: hsl(0 55% 32% / 0.7) !important; }
+.dark .bg-amber-50,
+.dark .bg-yellow-50 { background-color: hsl(38 55% 16% / 0.55) !important; }
+.dark .bg-amber-100,
+.dark .bg-yellow-100 { background-color: hsl(38 55% 22% / 0.6) !important; }
+.dark .bg-amber-200,
+.dark .bg-yellow-200 { background-color: hsl(38 55% 28% / 0.65) !important; }
+.dark .bg-violet-50,
+.dark .bg-purple-50 { background-color: hsl(270 45% 18% / 0.55) !important; }
+.dark .bg-violet-100,
+.dark .bg-purple-100 { background-color: hsl(270 45% 24% / 0.6) !important; }
+.dark .bg-violet-200,
+.dark .bg-purple-200 { background-color: hsl(270 45% 30% / 0.65) !important; }
+.dark .bg-teal-50 { background-color: hsl(170 50% 14% / 0.55) !important; }
+.dark .bg-teal-100 { background-color: hsl(170 50% 20% / 0.6) !important; }
+
+.dark .hover\:bg-blue-50:hover { background-color: hsl(220 50% 20% / 0.6) !important; }
+.dark .hover\:bg-blue-100:hover { background-color: hsl(220 50% 26% / 0.65) !important; }
+.dark .hover\:bg-green-50:hover,
+.dark .hover\:bg-emerald-50:hover { background-color: hsl(150 45% 18% / 0.6) !important; }
+.dark .hover\:bg-red-50:hover { background-color: hsl(0 55% 20% / 0.6) !important; }
+.dark .hover\:bg-red-100:hover { background-color: hsl(0 55% 26% / 0.65) !important; }
+.dark .hover\:bg-red-200:hover { background-color: hsl(0 55% 30% / 0.7) !important; }
+.dark .hover\:bg-amber-50:hover,
+.dark .hover\:bg-yellow-50:hover { background-color: hsl(38 55% 20% / 0.6) !important; }
+
+/* Lift readability of darker-text-on-tinted-fill badges in dark mode. */
+.dark .text-blue-600 { color: hsl(210 95% 68%) !important; }
+.dark .text-blue-700 { color: hsl(210 95% 72%) !important; }
+.dark .text-blue-800 { color: hsl(210 95% 78%) !important; }
+.dark .text-blue-900 { color: hsl(210 95% 82%) !important; }
+.dark .text-green-600,
+.dark .text-emerald-600 { color: hsl(150 60% 58%) !important; }
+.dark .text-green-700,
+.dark .text-emerald-700 { color: hsl(150 60% 64%) !important; }
+.dark .text-green-800,
+.dark .text-green-900,
+.dark .text-emerald-800,
+.dark .text-emerald-900 { color: hsl(150 60% 72%) !important; }
+.dark .text-red-600 { color: hsl(0 80% 68%) !important; }
+.dark .text-red-700 { color: hsl(0 80% 72%) !important; }
+.dark .text-red-800,
+.dark .text-red-900 { color: hsl(0 80% 80%) !important; }
+.dark .text-amber-600,
+.dark .text-yellow-600 { color: hsl(40 95% 60%) !important; }
+.dark .text-amber-700,
+.dark .text-yellow-700 { color: hsl(40 92% 68%) !important; }
+.dark .text-amber-800,
+.dark .text-amber-900,
+.dark .text-yellow-800,
+.dark .text-yellow-900 { color: hsl(40 90% 74%) !important; }
+.dark .text-violet-600,
+.dark .text-purple-600 { color: hsl(270 80% 72%) !important; }
+.dark .text-violet-700,
+.dark .text-purple-700 { color: hsl(270 80% 76%) !important; }
+.dark .text-violet-800,
+.dark .text-violet-900,
+.dark .text-purple-800,
+.dark .text-purple-900 { color: hsl(270 80% 82%) !important; }
+.dark .text-teal-600 { color: hsl(170 70% 58%) !important; }
+.dark .text-teal-700 { color: hsl(170 70% 64%) !important; }
+
+/* Any remaining native time/date inputs: hide the browser-default
+   picker indicator so it can't double up with any icon overlay we add. */
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  pointer-events: none;
+}
+.dark input[type="time"]::-webkit-calendar-picker-indicator,
+.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+/* Form controls: make sure inputs picking up `bg-white` get a consistent surface. */
+.dark input,
+.dark textarea,
+.dark select {
+  color-scheme: dark;
+}
+
+/* Dash-marker bullet list (DashListNode) — renders "-" instead of a dot. */
+ul.editor-dash-list {
+  list-style-type: "-  " !important;
+}
+ul.editor-dash-list > li::marker {
+  font-weight: inherit;
+}
+
+/* Document-level line spacing for the report editor. The selected value is
+   passed as the --report-line-height CSS variable on the editor root; this
+   overrides the per-block Tailwind line-heights (leading-relaxed / prose). */
+.report-line-spacing,
+.report-line-spacing p,
+.report-line-spacing li,
+.report-line-spacing h1,
+.report-line-spacing h2,
+.report-line-spacing h3,
+.report-line-spacing h4,
+.report-line-spacing h5,
+.report-line-spacing h6,
+.report-line-spacing blockquote {
+  line-height: var(--report-line-height, 1.5) !important;
+}

@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      # Values such as MONGO_URI, JWT_SECRET and AWS credentials are read
+      # from the env_file (.env) above. Do not hardcode secrets here.
+      - PORT=5000
